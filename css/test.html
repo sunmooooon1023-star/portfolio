@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Swiper Vertical Centered 3 Slides</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+  />
+  <style>
+    body {
+      margin: 0;
+      background: #0e0e0e;
+      font-family: 'Pretendard', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .swiper {
+      width: 400px;
+      height: 600px;
+    }
+
+    .swiper-slide {
+      height: 160px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 24px;
+      font-weight: 500;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0.5;
+      transform: scale(0.8);
+      transition: all 0.4s ease;
+      z-index: 1;
+    }
+
+    /* 가운데 슬라이드 */
+    .swiper-slide-active {
+      opacity: 1;
+      transform: scale(1) translateZ(30px);
+      background: rgba(255, 255, 255, 0.15);
+      z-index: 10;
+    }
+
+    /* 바로 위/아래 슬라이드 */
+    .swiper-slide-prev,
+    .swiper-slide-next {
+      opacity: 0.6;
+      transform: scale(0.8);
+      z-index: 5;
+    }
+
+    /* 나머지는 숨김 처리 (필요시) */
+    .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) {
+      opacity: 0;
+      transform: scale(0.6);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">1</div>
+      <div class="swiper-slide">2</div>
+      <div class="swiper-slide">3</div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const swiper = new Swiper('.swiper', {
+      direction: 'vertical',
+      slidesPerView: 3,
+      centeredSlides: true,
+      initialSlide: 1, // 2번 슬라이드가 가운데서 시작
+      loop: false,
+      spaceBetween: 20,
+      mousewheel: true,
+      speed: 600,
+    });
+  </script>
+</body>
+</html>

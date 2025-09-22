@@ -48,7 +48,7 @@ body.scroll-block {
 /* about */
 
 .about {
-    max-width: 1400px;
+    max-width: 1440px;
     margin: 0 auto;
     height: 100vh;
     display: flex;
@@ -62,17 +62,19 @@ body.scroll-block {
     font-size: 0;
     line-height: 1.1;
 }
+
 .scramble {
-  display: inline-block;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: 1em;
-  height: 1.2em;
-  overflow: hidden;
-  vertical-align: bottom;
+    display: inline-block;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1em;
+    height: 1.2em;
+    overflow: hidden;
+    vertical-align: bottom;
 }
+
 .about_info {
-  white-space: nowrap;
+    white-space: nowrap;
 }
 
 /* 공통 단어 스타일 */
@@ -212,7 +214,7 @@ body.scroll-block {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1400px;
+    max-width: 1440px;
     margin: 0 auto;
 }
 
@@ -221,7 +223,7 @@ body.scroll-block {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    max-width: 1400px;
+    max-width: 1440px;
     margin: 0 auto;
 }
 
@@ -236,10 +238,13 @@ body.scroll-block {
 }
 
 .section01>.info01>.sec_box {
-    max-width: 31.25rem;
-    /* 500px */
-    width: 100%;
+    width: 530px;
     text-align: center;
+}
+
+.section01>.info01>.sec_box>span {
+    font-size: 16px;
+    font-weight: 500;
 }
 
 .section01>.info01>.sec_box>h4 {
@@ -254,9 +259,8 @@ body.scroll-block {
 
 .section01>.info01>.sec_box>.more_btn {
     display: flex;
-    max-width: 25rem;
-    /* 400px */
-    width: 100%;
+    width: 400px;
+    justify-content: space-between;
     margin: 3.125rem auto;
     /* 50px */
     gap: 1.25rem;
@@ -264,16 +268,46 @@ body.scroll-block {
 }
 
 .section01>.info01>.sec_box>.more_btn>a {
-    display: block;
-    border: 1px solid #000000;
-    max-width: 12.5rem;
-    /* 200px */
-    width: 100%;
+    position: relative;
+    display: inline-block;
+    width: 200px;
     padding: 0.625rem 0;
-    /* 10px 0 */
     border-radius: 1.25rem;
-    /* 20px */
+    border: 1px solid #CDCDCD;
+    color: #000;
+    background-color: transparent;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
+
+/* 배경 애니메이션용 ::before */
+.section01>.info01>.sec_box>.more_btn>a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #00CD3C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+/* 호버 시 효과 */
+.section01>.info01>.sec_box>.more_btn>a:hover {
+    color: #fff;
+    border-color: #00CD3C;
+}
+
+.section01>.info01>.sec_box>.more_btn>a:hover::before {
+    transform: scaleX(1);
+}
+
 
 /* box1 */
 .section01>.info01 {
@@ -303,6 +337,7 @@ body.scroll-block {
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     z-index: -1;
 }
+
 .section01>.info01>figure+figure+figure {
     width: 450px;
     height: 280px;
@@ -340,6 +375,11 @@ body.scroll-block {
     text-align: center;
 }
 
+.section02>.info02>.sec_box>span {
+    font-size: 16px;
+    font-weight: 500;
+}
+
 .section02>.info02>.sec_box>h4 {
     font-size: 2rem;
     /* 32px */
@@ -352,25 +392,53 @@ body.scroll-block {
 
 .section02>.info02>.sec_box>.more_btn {
     display: flex;
-    max-width: 25rem;
-    /* 400px */
-    width: 100%;
+    width: 500px;
+    justify-content: space-between;
     margin: 3.125rem auto;
     /* 50px */
-    gap: 1.25rem;
+    gap: 15px;
     /* 20px */
 }
 
 .section02>.info02>.sec_box>.more_btn>a {
-    display: block;
-    border: 1px solid #000000;
-    max-width: 12.5rem;
-    /* 200px */
-    width: 100%;
+    position: relative;
+    display: inline-block;
+    width: 155px;
     padding: 0.625rem 0;
-    /* 10px 0 */
     border-radius: 1.25rem;
-    /* 20px */
+    border: 1px solid #CDCDCD;
+    color: #000;
+    background-color: transparent;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* 배경 애니메이션용 ::before */
+.section02>.info02>.sec_box>.more_btn>a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #D33A3C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+/* 호버 시 효과 */
+.section02>.info02>.sec_box>.more_btn>a:hover {
+    color: #fff;
+    border-color: #D33A3C;
+}
+
+.section02>.info02>.sec_box>.more_btn>a:hover::before {
+    transform: scaleX(1);
 }
 
 /* box1 */
@@ -402,6 +470,7 @@ body.scroll-block {
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     z-index: -1;
 }
+
 .section02>.info02>figure+figure+figure {
     width: 450px;
     height: 280px;
@@ -438,6 +507,11 @@ body.scroll-block {
     text-align: center;
 }
 
+.section03>.info03>.sec_box>span {
+    font-size: 16px;
+    font-weight: 500;
+}
+
 .section03>.info03>.sec_box>h4 {
     font-size: 2rem;
     /* 32px */
@@ -450,26 +524,56 @@ body.scroll-block {
 
 .section03>.info03>.sec_box>.more_btn {
     display: flex;
-    max-width: 25rem;
-    /* 400px */
-    width: 100%;
+    width: 500px;
+    justify-content: space-between;
     margin: 3.125rem auto;
     /* 50px */
-    gap: 1.25rem;
+    gap: 15px;
     /* 20px */
 }
 
 .section03>.info03>.sec_box>.more_btn>a {
-    display: block;
-    border: 1px solid #000000;
-    max-width: 12.5rem;
-    /* 200px */
-    width: 100%;
+    position: relative;
+    display: inline-block;
+    width: 155px;
     padding: 0.625rem 0;
-    /* 10px 0 */
     border-radius: 1.25rem;
-    /* 20px */
+    border: 1px solid #CDCDCD;
+    color: #000;
+    background-color: transparent;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, border-color 0.3s ease;
 }
+
+/* 배경 애니메이션용 ::before */
+.section03>.info03>.sec_box>.more_btn>a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #032523;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+/* 호버 시 효과 */
+.section03>.info03>.sec_box>.more_btn>a:hover {
+    color: #fff;
+    border-color: #032523;
+}
+
+.section03>.info03>.sec_box>.more_btn>a:hover::before {
+    transform: scaleX(1);
+}
+
+
 
 /* box1 */
 .section03>.info03 {
@@ -499,6 +603,7 @@ body.scroll-block {
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
     z-index: -1;
 }
+
 .section03>.info03>figure+figure+figure {
     width: 450px;
     height: 280px;
@@ -517,4 +622,70 @@ body.scroll-block {
 .section03>.info03>figure+figure+figure>img {
     width: 100%;
     height: 100%;
+}
+
+.section04 {
+    height: 30vh;
+}
+
+.section04>p {
+    font-size: 130px;
+    text-align: center;
+    align-items: center;
+}
+
+
+
+
+/* Swiper 공통 설정 */
+.image-swiper {
+    width: 720px;
+    height: 700px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.image-swiper .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 160px;
+    opacity: 0.5;
+    transform: scale(0.8);
+    transition: all 0.4s ease;
+    z-index: 1;
+    width: 720px;
+    height: 600px;
+}
+
+
+
+.image-swiper .swiper-slide img {
+    width: 700px;
+    height: 450px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+
+/* 활성화 슬라이드 */
+.image-swiper .swiper-slide-active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 10;
+}
+
+/* 위아래 슬라이드 */
+.image-swiper .swiper-slide-prev,
+.image-swiper .swiper-slide-next {
+    opacity: 0.6;
+    z-index: 5;
+}
+
+/* 나머지 숨기기 */
+.image-swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) {
+    opacity: 0;
+    transform: scale(0.6);
+    pointer-events: none;
 }
